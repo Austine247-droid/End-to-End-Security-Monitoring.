@@ -242,4 +242,9 @@ sudo systemctl restart wazuh-manager filebeat
 
 🎯 **Expected Result:** The `wazuh-archives-*` index pattern should be available in the dashboard, allowing you to search and investigate archived security events.
 
-🎥 **Video Demonstration:** [Watch the video here](VIDEO_URL)
+🎥 **Video Demonstration:** 
+
+https://github.com/user-attachments/assets/4b76e7bd-3e85-4e13-aa08-4d0a781b473a
+
+
+
