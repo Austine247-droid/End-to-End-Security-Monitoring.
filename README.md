@@ -246,5 +246,180 @@ sudo systemctl restart wazuh-manager filebeat
 
 https://github.com/user-attachments/assets/4b76e7bd-3e85-4e13-aa08-4d0a781b473a
 
+### 🔧 1.6.1 Install and Configure Auditd
 
+Auditd (Linux Audit Daemon) is a Linux security auditing framework that monitors system activities and records security-related events.
+
+In this lab, Auditd will be used to monitor sensitive system files, track process execution, and capture activities that could indicate privilege abuse or unauthorised system modifications.
+
+**📦 Step 1: Install Auditd**
+
+On the monitored Ubuntu machine, run:
+
+```bash
+sudo apt install auditd audispd-plugins -y
+```
+
+**⚙️ Step 2: Start and Enable Auditd**
+
+Enable Auditd to start automatically during system boot:
+
+```bash
+sudo systemctl enable auditd
+```
+
+Start the service:
+
+```bash
+sudo systemctl start auditd
+```
+
+**✅ Step 3: Verify Auditd Status**
+
+Check whether Auditd is running:
+
+```bash
+sudo systemctl status auditd
+```
+
+The service should report:
+
+```text
+Active: active (running)
+```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/auditd.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+### 🔍 Configure Audit Rules for Sensitive Files
+
+For this lab, we will monitor sensitive Linux system files that control user accounts, password information, and administrative privileges.
+
+**📁 Sensitive Files to Monitor**
+
+| **File / Directory** | **Purpose** |
+|---|---|
+| `/etc/passwd` | Stores user account information. |
+| `/etc/shadow` | Stores password hashes and account password information. |
+| `/etc/sudoers` | Defines users and groups permitted to execute commands with elevated privileges. |
+| `/etc/sudoers.d/` | Contains additional sudo permission configurations. |
+
+**📝 Step 1: Create a Persistent Audit Rules File**
+
+Create a dedicated rules file for the SOC lab:
+
+```bash
+sudo nano /etc/audit/rules.d/soc-lab.rules
+```
+
+**⚙️ Step 2: Add the Audit Rules**
+
+Add the following rules:
+
+```text
+-w /etc/passwd -p wa -k passwd_changes
+-w /etc/shadow -p wa -k shadow_tamper
+-w /etc/sudoers -p wa -k privilege_tamper
+-w /etc/sudoers.d/ -p wa -k privilege_tamper
+-a always,exit -F arch=b64 -S execve -k process_exec
+```
+
+**📖 Understanding the Rules**
+
+| **Rule Component** | **Meaning** |
+|---|---|
+| `-w` | Adds a watch on a specified file or directory. |
+| `-p` | Specifies the permissions to monitor. |
+| `w` | Monitors write activity. |
+| `a` | Monitors changes to file attributes. |
+| `-k` | Assigns a searchable key to the audit event. |
+| `-a always,exit` | Creates a syscall audit rule evaluated when a system call exits. |
+| `-F arch=b64` | Applies the rule to 64-bit system calls. |
+| `-S execve` | Monitors process execution through the `execve` system call. |
+
+**💡 Note:** I configured both file-monitoring rules and system-call monitoring rules to provide broader execution visibility and capture more comprehensive security telemetry.
+
+The file watches help identify modifications to sensitive account and privilege configuration files, while the `execve` rule records process execution activity.
+
+**🔄 Step 3: Load the Audit Rules**
+
+Apply the newly created rules:
+
+```bash
+sudo augenrules --load
+```
+
+**🔎 Step 4: Verify the Loaded Rules**
+
+Confirm that the rules have been successfully loaded:
+
+```bash
+sudo auditctl -l
+```
+
+The output should display the configured file watches and process execution monitoring rule.
+
+### 🔗 Connect Auditd to the Wazuh Agent
+
+After configuring Auditd, the next step is to forward its security events to the Wazuh Manager through the Wazuh Agent.
+
+This integration allows Wazuh to collect and analyse Auditd events centrally, making them available for security monitoring, threat hunting, and custom detection rules.
+
+**⚙️ Step 1: Configure Auditd Log Collection**
+
+On the monitored Ubuntu machine, open the Wazuh Agent configuration file:
+
+```bash
+sudo nano /var/ossec/etc/ossec.conf
+```
+
+Inside the existing `<ossec_config>` element, add the following configuration:
+
+```xml
+<localfile>
+  <log_format>audit</log_format>
+  <location>/var/log/audit/audit.log</location>
+</localfile>
+```
+
+**📖 Configuration Explanation**
+
+- `<localfile>`: Defines a local log source that the Wazuh Agent should monitor.
+- `<log_format>audit</log_format>`: Specifies that the log source contains Linux Audit events.
+- `<location>`: Specifies the location of the Auditd log file.
+
+**🔄 Step 2: Restart the Wazuh Agent**
+
+Apply the configuration changes:
+
+```bash
+sudo systemctl restart wazuh-agent
+```
+
+**✅ Step 3: Verify the Wazuh Agent**
+
+Check the agent service status:
+
+```bash
+sudo systemctl status wazuh-agent
+```
+
+The service should report:
+
+```text
+Active: active (running)
+```
+
+### 🎯 Expected Outcome
+
+At this stage:
+
+- Auditd is installed and running on the monitored Ubuntu endpoint.
+- Sensitive system files are monitored for write and attribute changes.
+- Process execution events are captured through the `execve` system call.
+- Auditd events are configured for collection by the Wazuh Agent.
+- Security telemetry can be forwarded to the Wazuh Manager for centralised analysis and detection engineering.
 
