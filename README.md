@@ -315,6 +315,14 @@ Create a dedicated rules file for the SOC lab:
 ```bash
 sudo nano /etc/audit/rules.d/soc-lab.rules
 ```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/auditd1.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
 
 **⚙️ Step 2: Add the Audit Rules**
 
