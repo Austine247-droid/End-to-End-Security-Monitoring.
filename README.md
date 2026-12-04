@@ -393,6 +393,14 @@ On the monitored Ubuntu machine, open the Wazuh Agent configuration file:
 sudo nano /var/ossec/etc/ossec.conf
 ```
 
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/auditd-wazuh-agent.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
 Inside the existing `<ossec_config>` element, add the following configuration:
 
 ```xml
@@ -401,6 +409,14 @@ Inside the existing `<ossec_config>` element, add the following configuration:
   <location>/var/log/audit/audit.log</location>
 </localfile>
 ```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/auditd-wazuh-agent1.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
 
 **📖 Configuration Explanation**
 
