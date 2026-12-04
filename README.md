@@ -246,7 +246,7 @@ sudo systemctl restart wazuh-manager filebeat
 
 https://github.com/user-attachments/assets/4b76e7bd-3e85-4e13-aa08-4d0a781b473a
 
-### 🔧 1.6.1 Install and Configure Auditd
+### 🔧 Install and Configure Auditd
 
 Auditd (Linux Audit Daemon) is a Linux security auditing framework that monitors system activities and records security-related events.
 
@@ -369,7 +369,15 @@ Confirm that the rules have been successfully loaded:
 sudo auditctl -l
 ```
 
-The output should display the configured file watches and process execution monitoring rule.
+The output should display the configured file watches and process execution monitoring rules.
+
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/auditd2.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
 
 ### 🔗 Connect Auditd to the Wazuh Agent
 
