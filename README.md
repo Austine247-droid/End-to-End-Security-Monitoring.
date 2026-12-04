@@ -3,13 +3,13 @@
 
 ## 📑 Table of Contents
 
-1. 🔍 [Project Overview](#project-overview)
-2. 🎯 [Project Scenario](#project-scenario)
-3. ⚙️ [Project Tools](#project-tools)
-4. 🚀 [Project Objectives](#project-objectives)
-5. 🧠 [Skills Demonstrated](#skills-demonstrated)
-6. 🏗️ [Proposed Architecture](#proposed-architecture)
-7. 🧪 [Lab Setup](#lab-setup)
+1. 🔍 [Project Overview](#-project-overview)
+2. 🎯 [Project Scenario](#-project-scenario)
+3. ⚙️ [Project Tools](#️-project-tools)
+4. 🚀 [Project Objectives](#-project-objectives)
+5. 🧠 [Skills Demonstrated](#-skills-demonstrated)
+6. 🏗️ [Proposed Architecture](#️-proposed-architecture)
+7. 🧪 [Lab Setup](#-lab-setup)
    
 ---
 
@@ -154,7 +154,7 @@ Active: active (running)
 https://192.168.100.88
 ```
 
-The Wazuh login screen should appear. Log in using the generated administrator credentials.
+*The Wazuh login screen should appear. Log in using the generated administrator credentials.*
 
 <p align="left">
   <img
