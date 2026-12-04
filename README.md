@@ -78,11 +78,11 @@ At the end of this project, I should be able to:
 
 ### 🖼️ Pictorial View
 
-<p align="center">
+<p align="left">
   <img
     src="https://raw.githubusercontent.com/Austine247-droid/End-to-End-Security-Monitoring./main/architecture-pictorial-view.png"
     alt="End-to-End Security Monitoring Architecture"
-    width="900"
+    width="700"
   />
 </p>
 
