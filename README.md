@@ -599,9 +599,9 @@ sudo tail -f /var/log/syslog
 This allows you to observe Sysmon-related log entries as system activities occur.
 
 
-## Attack Simulation
+## 🎯 Attack Simulation
 
-# 🎯 MITRE ATT&CK Simulation & Detection Plan
+### MITRE ATT&CK Simulation & Detection Plan
 
 This section outlines the attack techniques that will be simulated in the SOC lab to evaluate the detection and monitoring capabilities of Wazuh, Auditd, and Sysmon for Linux.
 
