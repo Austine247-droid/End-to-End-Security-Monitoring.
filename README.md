@@ -294,6 +294,7 @@ Active: active (running)
     width="900"
   />
 </p>
+
 ### 🔍 Configure Audit Rules for Sensitive Files
 
 For this lab, we will monitor sensitive Linux system files that control user accounts, password information, and administrative privileges.
