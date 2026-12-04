@@ -464,3 +464,112 @@ At this stage:
 - Auditd events are configured for collection by the Wazuh Agent.
 - Security telemetry can be forwarded to the Wazuh Manager for centralised analysis and detection engineering.
 
+
+### 🕵️ Install and Configure Sysmon for Linux
+
+Sysmon for Linux is a system monitoring tool developed by Microsoft. It provides detailed telemetry about system activities, including process creation, network connections, file operations, and other security-relevant events.
+
+In this lab, Sysmon for Linux will provide additional endpoint visibility alongside Auditd, allowing the SOC analyst to investigate suspicious activities and improve threat detection capabilities.
+
+### 📦 Register Microsoft's Repository
+
+First, register Microsoft's package repository on the monitored Ubuntu machine.
+
+**Step 1: Download Microsoft's Repository Package**
+
+```bash
+wget -q "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb" -O packages-microsoft-prod.deb
+```
+
+**Step 2: Install the Repository Package**
+
+```bash
+sudo dpkg -i packages-microsoft-prod.deb
+```
+
+### ⚙️ Update Packages and Install Sysmon
+
+Update the package list to include Microsoft's repository:
+
+```bash
+sudo apt-get update
+```
+
+Install Sysmon for Linux:
+
+```bash
+sudo apt-get install -y sysmonforlinux
+```
+
+### 📄 Download the Sysmon Configuration File
+
+Sysmon uses a configuration file to determine which system activities and events it should monitor.
+
+For this lab, we will use Microsoft's `collect-all.xml` configuration file to collect a broad range of available telemetry.
+
+Download the configuration file:
+
+```bash
+sudo curl -sL https://raw.githubusercontent.com/microsoft/MSTIC-Sysmon/main/linux/configs/collect-all.xml -o /opt/sysmon-config.xml
+```
+
+The configuration file will be saved at:
+
+```text
+/opt/sysmon-config.xml
+```
+
+### 🚀 Install and Configure Sysmon
+
+Install Sysmon and apply the downloaded configuration:
+
+```bash
+sudo sysmon -accepteula -i /opt/sysmon-config.xml
+```
+
+### ✅ Verify Sysmon Installation and Log Generation
+
+**Step 1: Check Sysmon Service Status**
+
+Verify that the Sysmon service is running:
+
+```bash
+sudo systemctl status sysmon
+```
+
+The service should report:
+
+```text
+Active: active (running)
+```
+
+**Step 2: Monitor Sysmon Events**
+
+View incoming system logs in real time:
+
+```bash
+sudo tail -f /var/log/syslog
+```
+
+This allows you to observe Sysmon-related log entries as system activities occur.
+
+Press `Ctrl + C` to stop following the log.
+
+### 🎯 Expected Outcome
+
+At this stage:
+
+- Sysmon for Linux is installed on the monitored Ubuntu endpoint.
+- Microsoft's repository has been registered successfully.
+- The `collect-all.xml` configuration has been applied.
+- Sysmon is running as a system service.
+- System monitoring events are being generated and written to the system logging facility.
+
+These events will provide additional endpoint telemetry for security monitoring and investigation alongside Auditd.
+
+### 📸 Evidence to Capture
+
+1. Successful Sysmon package installation.
+2. Contents or configuration of `/opt/sysmon-config.xml`.
+3. Sysmon service status showing `active (running)`.
+4. Sysmon-related events appearing in `/var/log/syslog`.
