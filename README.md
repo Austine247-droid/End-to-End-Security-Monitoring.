@@ -486,6 +486,13 @@ wget -q "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/package
 ```bash
 sudo dpkg -i packages-microsoft-prod.deb
 ```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/sysmon.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
 
 ### ⚙️ Update Packages and Install Sysmon
 
@@ -500,6 +507,13 @@ Install Sysmon for Linux:
 ```bash
 sudo apt-get install -y sysmonforlinux
 ```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/sysmon1.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
 
 ### 📄 Download the Sysmon Configuration File
 
@@ -518,6 +532,13 @@ The configuration file will be saved at:
 ```text
 /opt/sysmon-config.xml
 ```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/sysmon-configuration.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
 
 ### 🚀 Install and Configure Sysmon
 
@@ -526,6 +547,13 @@ Install Sysmon and apply the downloaded configuration:
 ```bash
 sudo sysmon -accepteula -i /opt/sysmon-config.xml
 ```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/sysmon-configuration-updated.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
 
 ### ✅ Verify Sysmon Installation and Log Generation
 
@@ -543,6 +571,14 @@ The service should report:
 Active: active (running)
 ```
 
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/sysmon-status.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
 **Step 2: Monitor Sysmon Events**
 
 View incoming system logs in real time:
@@ -551,25 +587,12 @@ View incoming system logs in real time:
 sudo tail -f /var/log/syslog
 ```
 
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/sysmon-eventlog.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
 This allows you to observe Sysmon-related log entries as system activities occur.
-
-Press `Ctrl + C` to stop following the log.
-
-### 🎯 Expected Outcome
-
-At this stage:
-
-- Sysmon for Linux is installed on the monitored Ubuntu endpoint.
-- Microsoft's repository has been registered successfully.
-- The `collect-all.xml` configuration has been applied.
-- Sysmon is running as a system service.
-- System monitoring events are being generated and written to the system logging facility.
-
-These events will provide additional endpoint telemetry for security monitoring and investigation alongside Auditd.
-
-### 📸 Evidence to Capture
-
-1. Successful Sysmon package installation.
-2. Contents or configuration of `/opt/sysmon-config.xml`.
-3. Sysmon service status showing `active (running)`.
-4. Sysmon-related events appearing in `/var/log/syslog`.
