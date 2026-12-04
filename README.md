@@ -9,6 +9,8 @@
 4. 🚀 [Project Objectives](#project-objectives)
 5. 🧠 [Skills Demonstrated](#skills-demonstrated)
 6. 🏗️ [Proposed Architecture](#proposed-architecture)
+7. 🧪 [Lab Setup](#lab-setup)
+   
 
 ---
 
@@ -94,3 +96,151 @@ At the end of this project, I should be able to:
 | Kernel & System Telemetry | Auditd, Sysmon for Linux, and Wazuh Integration | Monitors system calls, process execution, user activity, privilege changes, and access to sensitive files. |
 | Attack Simulation | Controlled Attack Scenarios | Simulates privilege escalation, persistence mechanisms, suspicious process execution, and unauthorised access to evaluate detection capabilities. |
 
+
+## 🧪 Lab Setup
+
+### 🖥️ Install Wazuh Server (Manager, Indexer & Dashboard)
+
+On your Wazuh Server Ubuntu machine, run the Wazuh installation assistant.
+
+**⚙️ Run the all-in-one installer:**
+
+```bash
+curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
+```
+
+The `-a` option performs an all-in-one installation of the Wazuh central components.
+
+After installation, the script displays the dashboard URL, administrator username, and generated password. The credentials are also saved inside the `wazuh-install-files.tar` archive.
+
+**📋 Installation Summary:**
+
+```text
+INFO: --- Summary ---
+INFO: You can access the web interface
+https://192.168.100.88
+
+User: admin
+Password: <GENERATED_PASSWORD>
+
+INFO: Installation finished.
+```
+
+> 🔐 **Security Note:** Keep your generated password secure. Never upload your credentials or the installation archive containing them to GitHub.
+
+### ✅ Verify Wazuh Services
+
+Confirm that all three core Wazuh services are running:
+
+```bash
+sudo systemctl status wazuh-manager wazuh-indexer wazuh-dashboard
+```
+
+All three services should report:
+
+```text
+Active: active (running)
+```
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/wazuh-status.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
+🌐 Next, open your browser and navigate to:
+
+```text
+https://192.168.100.88
+```
+
+The Wazuh login screen should appear. Log in using the generated administrator credentials.
+
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/wazuh-dashboard.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
+### 📦 Enable Wazuh Archives & View Them in the Dashboard
+
+By default, Wazuh primarily indexes events that trigger an alert rule. Enabling Wazuh Archives allows you to retain raw events received from your agents, including events that do not trigger alerts.
+
+This is particularly useful for threat hunting and investigating Auditd and Sysmon telemetry.
+
+**⚙️ Step 1: Enable JSON Archiving in Wazuh Manager**
+
+On the Wazuh Server, open the configuration file:
+
+```bash
+sudo nano /var/ossec/etc/ossec.conf
+```
+
+Locate the `<global>` block and set `<logall>` and `<logall_json>` to `yes`:
+
+```xml
+<global>
+  <jsonout_output>yes</jsonout_output>
+  <alerts_log>yes</alerts_log>
+  <logall>yes</logall>
+  <logall_json>yes</logall_json>
+</global>
+```
+
+**📡 Step 2: Enable the Archives Module in Filebeat**
+
+Open the Filebeat configuration file:
+
+```bash
+sudo nano /etc/filebeat/filebeat.yml
+```
+
+Locate the Wazuh module configuration and change `archives: enabled` from `false` to `true`:
+
+```yaml
+filebeat.modules:
+  - module: wazuh
+    alerts:
+      enabled: true
+    archives:
+      enabled: true
+```
+
+**🔄 Step 3: Restart Wazuh Manager and Filebeat**
+
+Apply the configuration changes by restarting both services:
+
+```bash
+sudo systemctl restart wazuh-manager filebeat
+```
+
+**🔎 Step 4: Create the Archives Index Pattern in Wazuh Dashboard**
+
+1. Log in to the Wazuh Dashboard:
+
+   `https://<WAZUH_SERVER_IP>`
+
+2. Open the top-left navigation menu.
+
+3. Navigate to **Dashboard Management → Index Patterns**.
+
+4. Click **Create index pattern**.
+
+5. Enter the following index pattern name:
+
+   ```text
+   wazuh-archives-*
+   ```
+
+6. Click **Next step**.
+
+7. Select `timestamp` as the Time field.
+
+8. Click **Create index pattern**.
+
+🎯 **Expected Result:** The `wazuh-archives-*` index pattern should be available in the dashboard, allowing you to search and investigate archived security events.
+
+🎥 **Video Demonstration:** [Watch the video here](VIDEO_URL)
