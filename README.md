@@ -446,6 +446,14 @@ The service should report:
 Active: active (running)
 ```
 
+<p align="left">
+  <img
+    src="https://github.com/Austine247-droid/End-to-End-Security-Monitoring./blob/main/auditd-wazuh-agent2.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
 ### 🎯 Expected Outcome
 
 At this stage:
