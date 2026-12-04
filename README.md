@@ -11,7 +11,6 @@
 6. 🏗️ [Proposed Architecture](#proposed-architecture)
 7. 🧪 [Lab Setup](#lab-setup)
    
-
 ---
 
 ## 🔍 Project Overview
@@ -221,7 +220,7 @@ sudo systemctl restart wazuh-manager filebeat
 
 1. Log in to the Wazuh Dashboard:
 
-   `https://<WAZUH_SERVER_IP>`
+   `https://192.168.100.88`
 
 2. Open the top-left navigation menu.
 
