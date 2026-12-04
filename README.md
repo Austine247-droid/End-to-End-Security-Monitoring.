@@ -18,17 +18,17 @@
 
 ## 🎯 Project Scenario
 
-Imagine you have just been employed as a SOC Analyst at a financial institution. The organisation has several Linux servers containing sensitive information and business applications.
+Imagine you have just been employed as a SOC Analyst at a financial institution. The organisation runs several Linux servers that contain sensitive information and business applications.
 
 The security team is concerned about:
-- Employees abusing administrative privileges.
-- Attackers attempting to compromise SSH accounts.
+- Employees abusing **administrative privileges**.
+- Attackers attempting to compromise **SSH accounts**.
 - Unauthorised modifications to sensitive system files.
 - Malicious programs executing on servers.
-- Attackers establishing persistence.
-- Suspicious changes to user accounts.
+- Attackers establishing **persistence**.
+- Suspicious changes to **user accounts**.
 - Attackers attempting to hide their activities.
-- Successful unauthorised access.
+- Successful **unauthorised access**.
 
 Management wants a central security monitoring solution that collects endpoint activity, detects suspicious behaviour, and alerts the SOC team.
 My responsibility is to deploy and configure a SIEM solution that monitors these activities and provides a detailed security monitoring report.
@@ -56,6 +56,7 @@ At the end of this project, I should be able to:
 13. Investigate **alerts and write incident reports**.
 14. Recommend appropriate **containment and remediation actions**.
 
+
 ## 🧠 Skills Demonstrated
 
 | Skill Area | Evidence from the Project |
@@ -71,4 +72,25 @@ At the end of this project, I should be able to:
 | **MITRE ATT&CK** | Mapping detected activities to ATT&CK techniques |
 | **Troubleshooting** | Wazuh agent, log collection, and rule debugging |
 
+
 ## 🏗️ Proposed Architecture
+
+### 🖼️ Pictorial View
+
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/Austine247-droid/End-to-End-Security-Monitoring./main/architecture-pictorial-view.png"
+    alt="End-to-End Security Monitoring Architecture"
+    width="900"
+  />
+</p>
+
+### 📑 Tabular View
+
+| **Component** | **Technology** | **Role in the Lab** |
+|---|---|---|
+| SIEM & XDR Platform | Wazuh Manager & Dashboard (Ubuntu Server) | Centralised security event collection, log analysis, indexing, alert generation, and dashboard visualisation. |
+| Target Host Agent | Wazuh Agent (Ubuntu Server) | Collects system logs, monitors file integrity (FIM), and forwards security events to the Wazuh Manager. |
+| Kernel & System Telemetry | Auditd, Sysmon for Linux, and Wazuh Integration | Monitors system calls, process execution, user activity, privilege changes, and access to sensitive files. |
+| Attack Simulation | Controlled Attack Scenarios | Simulates privilege escalation, persistence mechanisms, suspicious process execution, and unauthorised access to evaluate detection capabilities. |
+
