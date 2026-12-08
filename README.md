@@ -644,13 +644,9 @@ Locate the existing `<syscheck>` section and update it to include the directorie
   <directories check_all="yes" realtime="yes" report_changes="yes">/home/</directories>
 </syscheck>
 ```
-
 https://github.com/user-attachments/assets/264ca6fa-0520-4ef0-8dbc-d43023c8c3bb
-
 https://github.com/user-attachments/assets/30ef432b-622f-447c-a1e6-26471b0d00a2
-
 https://github.com/user-attachments/assets/d0693a68-c3c9-4da4-b95e-f787549aca4f
-
 https://github.com/user-attachments/assets/37773927-50dc-4e74-beec-45a5bf039aaa
 
 **Step 3: Restart the Wazuh Agent**
@@ -688,6 +684,8 @@ echo "This is an edited file" | sudo tee -a /etc/fim-test.conf
 ```bash
 sudo rm /etc/fim-test.conf
 ```
+https://github.com/user-attachments/assets/774acccd-e84c-4922-a415-9d7e178c0f17
+https://github.com/user-attachments/assets/bf34adda-48d7-439c-83f1-b9fe52ec5bcc
 
 **5. Verify the Generated Events**
 
@@ -701,12 +699,7 @@ The expected events include:
 | File modification | File modified |
 | File deletion | File deleted |
 
-
-
 https://github.com/user-attachments/assets/4bf6d04c-643e-4464-aaea-08a3e60008db
-
-
-
 
 ## 📋 Planned Attack Scenarios
 
