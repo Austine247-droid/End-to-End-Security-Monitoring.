@@ -611,8 +611,8 @@ Each simulation will help demonstrate how suspicious activities are generated, c
 
 These techniques help demonstrate how an attacker may gain access to a Linux server and execute commands after obtaining access.
 
-| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | **What You Should Monitor** |
-|:---:|:---:|---|---|---|
+| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | 
+|:---:|:---:|---|---|
 | 1 | [T1110](https://attack.mitre.org/techniques/T1110/) | Brute Force | Simulate multiple failed SSH login attempts against the monitored Ubuntu server. | 
 | 2 | [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Log in using a legitimate user account. | 
 | 3 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Create Account: Local Account | Create a new local Linux user. |
@@ -623,7 +623,7 @@ These techniques help demonstrate how an attacker may gain access to a Linux ser
 These techniques simulate how an attacker attempts to maintain access to a compromised Linux server, even after system restarts or the termination of an initial session.
 
 | **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | 
-|:---:|:---:|---|---|---|
+|:---:|:---:|---|---|
 | 5 | [T1053.003](https://attack.mitre.org/techniques/T1053/003/) | Scheduled Task/Job: Cron | Create a scheduled cron job in your lab environment. | Changes to crontab files and cron job creation. |
 | 6 | [T1543.002](https://attack.mitre.org/techniques/T1543/002/) | Create or Modify System Process: Systemd Service | Create a test systemd service and enable it. | Creation or modification of service files and service activation. |
 | 7 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Create Account: Local Account | Create a new local user to simulate an attacker establishing another account. | New user creation and account modifications. |
@@ -632,18 +632,17 @@ These techniques simulate how an attacker attempts to maintain access to a compr
 
 These techniques simulate attempts to obtain higher privileges on the monitored server, potentially allowing an attacker to perform administrative operations.
 
-| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | **What You Should Monitor** |
-|:---:|:---:|---|---|---|
-| 15 | [T1548.003](https://attack.mitre.org/techniques/T1548/003/) | Abuse Elevation Control Mechanism: Sudo and Sudo Caching | Execute administrative commands using `sudo` and examine privilege escalation events. | Sudo execution, user identity, commands executed, and authentication records. |
-| 16 | [T1068](https://attack.mitre.org/techniques/T1068/) | Exploitation for Privilege Escalation | Examine a controlled, vulnerable lab scenario to understand privilege escalation detection. | Suspicious process behaviour and privilege changes. |
+| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | 
+|:---:|:---:|---|---|
+| 15 | [T1548.003](https://attack.mitre.org/techniques/T1548/003/) | Abuse Elevation Control Mechanism: Sudo and Sudo Caching | Execute administrative commands using `sudo` and examine privilege escalation events. | 
+| 16 | [T1068](https://attack.mitre.org/techniques/T1068/) | Exploitation for Privilege Escalation | Examine a controlled, vulnerable lab scenario to understand privilege escalation detection. |
 
 ## 🔑 4. Credential Access
 
 These techniques focus on attempts to access sensitive authentication information and obtain credentials that could be used to compromise additional accounts.
 
 | **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | **What You Should Monitor** |
-|:---:|:---:|---|---|---|
-| 17 | [T1003.008](https://attack.mitre.org/techniques/T1003/008/) | OS Credential Dumping: `/etc/passwd` and `/etc/shadow` | Simulate an authorised attempt to access protected password information. | File access, permission failures, and processes accessing sensitive files. |
-| 18 | [T1110.001](https://attack.mitre.org/techniques/T1110/001/) | Brute Force: Password Guessing | Perform controlled SSH password-guessing attempts against a test account. | Repeated authentication failures and source IP addresses. |
-
+|:---:|:---:|---|---|
+| 17 | [T1003.008](https://attack.mitre.org/techniques/T1003/008/) | OS Credential Dumping: `/etc/passwd` and `/etc/shadow` | Simulate an authorised attempt to access protected password information. |
+| 18 | [T1110.001](https://attack.mitre.org/techniques/T1110/001/) | Brute Force: Password Guessing | Perform controlled SSH password-guessing attempts against a test account. |
 
