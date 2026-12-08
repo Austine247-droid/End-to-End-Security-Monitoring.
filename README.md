@@ -613,10 +613,10 @@ These techniques help demonstrate how an attacker may gain access to a Linux ser
 
 | **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | **What You Should Monitor** |
 |:---:|:---:|---|---|---|
-| 1 | [T1110](https://attack.mitre.org/techniques/T1110/) | Brute Force | Simulate multiple failed SSH login attempts against the monitored Ubuntu server. | Failed authentication attempts, source IP addresses, usernames, and login frequency. |
-| 2 | [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Log in using a legitimate user account. | Successful authentication, account used, source IP address, and login time. |
-| 3 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Create Account: Local Account | Create a new local Linux user. | User creation events and changes to `/etc/passwd` and `/etc/shadow`. |
-| 4 | [T1098](https://attack.mitre.org/techniques/T1098/) | Account Manipulation | Add an existing user to a privileged group such as `sudo`. | Group modifications and privilege changes. |
+| 1 | [T1110](https://attack.mitre.org/techniques/T1110/) | Brute Force | Simulate multiple failed SSH login attempts against the monitored Ubuntu server. | 
+| 2 | [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Log in using a legitimate user account. | 
+| 3 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Create Account: Local Account | Create a new local Linux user. |
+| 4 | [T1098](https://attack.mitre.org/techniques/T1098/) | Account Manipulation | Add an existing user to a privileged group such as `sudo`. |
 
 ## 🔄 2. Persistence
 
