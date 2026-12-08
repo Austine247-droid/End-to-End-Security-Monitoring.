@@ -622,7 +622,7 @@ These techniques help demonstrate how an attacker may gain access to a Linux ser
 
 These techniques simulate how an attacker attempts to maintain access to a compromised Linux server, even after system restarts or the termination of an initial session.
 
-| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | **What You Should Monitor** |
+| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | 
 |:---:|:---:|---|---|---|
 | 5 | [T1053.003](https://attack.mitre.org/techniques/T1053/003/) | Scheduled Task/Job: Cron | Create a scheduled cron job in your lab environment. | Changes to crontab files and cron job creation. |
 | 6 | [T1543.002](https://attack.mitre.org/techniques/T1543/002/) | Create or Modify System Process: Systemd Service | Create a test systemd service and enable it. | Creation or modification of service files and service activation. |
