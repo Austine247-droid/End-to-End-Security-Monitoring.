@@ -600,6 +600,14 @@ sudo tail -f /var/log/syslog
 
 This allows you to observe Sysmon-related log entries as system activities occur.
 
+### 🔐 Configure File Integrity Monitoring (FIM)
+In this lab, FIM will be used to monitor sensitive Linux files, including:
+- /etc/passwd — local user account information.
+- /etc/shadow — password hash information.
+- /etc/group — local group information.
+- /etc/sudoers — sudo privilege configuration.
+- /etc/ssh/sshd_config — SSH server configuration.
+- /var/www/html — web application files, if applicable.
 
 ## 📋 Planned Attack Scenarios
 
