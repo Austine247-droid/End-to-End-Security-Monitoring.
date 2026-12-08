@@ -645,6 +645,14 @@ Locate the existing `<syscheck>` section and update it to include the directorie
 </syscheck>
 ```
 
+https://github.com/user-attachments/assets/264ca6fa-0520-4ef0-8dbc-d43023c8c3bb
+
+https://github.com/user-attachments/assets/30ef432b-622f-447c-a1e6-26471b0d00a2
+
+https://github.com/user-attachments/assets/d0693a68-c3c9-4da4-b95e-f787549aca4f
+
+https://github.com/user-attachments/assets/37773927-50dc-4e74-beec-45a5bf039aaa
+
 **Step 3: Restart the Wazuh Agent**
 
 Save the configuration and restart the agent to apply the changes:
