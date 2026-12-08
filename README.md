@@ -666,13 +666,13 @@ sudo touch /etc/fim-test.conf
 **2. Add Content to the File**
 
 ```bash
-echo "Initial FIM test configuration" | sudo tee /etc/fim-test.conf
+echo "This is the test file" | sudo tee /etc/fim-test.conf
 ```
 
 **3. Modify the File**
 
 ```bash
-echo "Modified FIM test configuration" | sudo tee -a /etc/fim-test.conf
+echo "This is an edited file" | sudo tee -a /etc/fim-test.conf
 ```
 
 **4. Delete the Test File**
@@ -693,7 +693,11 @@ The expected events include:
 | File modification | File modified |
 | File deletion | File deleted |
 
-These tests demonstrate how Wazuh FIM monitors changes within sensitive Linux directories and provides visibility into potentially unauthorised file activities.
+
+
+https://github.com/user-attachments/assets/4bf6d04c-643e-4464-aaea-08a3e60008db
+
+
 
 
 ## 📋 Planned Attack Scenarios
