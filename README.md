@@ -600,21 +600,107 @@ sudo tail -f /var/log/syslog
 
 This allows you to observe Sysmon-related log entries as system activities occur.
 
+
 ### 🔐 Configure File Integrity Monitoring (FIM)
-In this lab, FIM will be used to monitor sensitive Linux files, including:
-- /etc/passwd — local user account information.
-- /etc/shadow — password hash information.
-- /etc/group — local group information.
-- /etc/sudoers — sudo privilege configuration.
-- /etc/ssh/sshd_config — SSH server configuration.
-- /var/www/html — web application files, if applicable.
+
+In this lab, FIM will be configured to monitor sensitive Linux directories that contain system configurations, executable binaries, administrative scripts, and user-specific configuration files.
+
+The following directories will be monitored:
+
+| Directory | Description |
+|---|---|
+| `/etc/` | System configurations, user accounts, SSH, sudoers, cron, and service configurations. |
+| `/usr/bin/` | Essential user commands and executable binaries. |
+| `/usr/sbin/` | System administration binaries. |
+| `/usr/local/bin/` | Locally installed executables and scripts. |
+| `/usr/local/sbin/` | Locally installed administrative scripts. |
+| `/root/` | Root user's configuration files and scripts. |
+| `/home/` | Home directories of regular users, including changes to files and subdirectories. |
+
+**Step 1: Edit the Wazuh Agent Configuration**
+
+On the monitored Ubuntu endpoint, open the Wazuh Agent configuration file:
+
+```bash
+sudo nano /var/ossec/etc/ossec.conf
+```
+
+**Step 2: Configure the FIM Monitoring Directories**
+
+Locate the existing `<syscheck>` section and update it to include the directories you want to monitor.
+
+```xml
+<syscheck>
+  <disabled>no</disabled>
+  <frequency>43200</frequency>
+  <scan_on_start>yes</scan_on_start>
+
+  <directories check_all="yes" realtime="yes">/etc/</directories>
+  <directories check_all="yes" realtime="yes">/usr/bin/</directories>
+  <directories check_all="yes" realtime="yes">/usr/sbin/</directories>
+  <directories check_all="yes" realtime="yes">/usr/local/bin/</directories>
+  <directories check_all="yes" realtime="yes">/usr/local/sbin/</directories>
+  <directories check_all="yes" realtime="yes" report_changes="yes">/root/</directories>
+  <directories check_all="yes" realtime="yes" report_changes="yes">/home/</directories>
+</syscheck>
+```
+
+**Step 3: Restart the Wazuh Agent**
+
+Save the configuration and restart the agent to apply the changes:
+
+```bash
+sudo systemctl restart wazuh-agent
+sudo systemctl status wazuh-agent
+```
+**Step 4: Verify FIM Monitoring**
+
+To verify that File Integrity Monitoring (FIM) is working, I performed a controlled file integrity test by creating, modifying, and deleting a test file inside the monitored `/etc/` directory.
+
+**1. Create a Test File**
+
+```bash
+sudo touch /etc/fim-test.conf
+```
+
+**2. Add Content to the File**
+
+```bash
+echo "Initial FIM test configuration" | sudo tee /etc/fim-test.conf
+```
+
+**3. Modify the File**
+
+```bash
+echo "Modified FIM test configuration" | sudo tee -a /etc/fim-test.conf
+```
+
+**4. Delete the Test File**
+
+```bash
+sudo rm /etc/fim-test.conf
+```
+
+**5. Verify the Generated Events**
+
+Navigate to the Wazuh Dashboard and check the File Integrity Monitoring events.
+
+The expected events include:
+
+| Activity | Expected FIM Event |
+|---|---|
+| File creation | File added |
+| File modification | File modified |
+| File deletion | File deleted |
+
+These tests demonstrate how Wazuh FIM monitors changes within sensitive Linux directories and provides visibility into potentially unauthorised file activities.
+
 
 ## 📋 Planned Attack Scenarios
 
 ### MITRE ATT&CK Simulation & Detection Plan
 
-This section outlines the attack techniques that will be simulated in the SOC lab to evaluate the detection and monitoring capabilities of Wazuh, Auditd, and Sysmon for Linux.
-
+This section outlines the attacks to simulate in the SOC lab to evaluate Wazuh, Auditd, and Sysmon's detection and monitoring capabilities on Linux.
 Each simulation will help demonstrate how suspicious activities are generated, collected, analysed, and detected within the monitored Ubuntu environment.
 
 ## 🔓 1. Initial Access & Execution
