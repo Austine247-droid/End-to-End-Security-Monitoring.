@@ -641,7 +641,7 @@ These techniques simulate attempts to obtain higher privileges on the monitored 
 
 These techniques focus on attempts to access sensitive authentication information and obtain credentials that could be used to compromise additional accounts.
 
-| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** | **What You Should Monitor** |
+| **S/N** | **MITRE ID** | **Attack Technique** | **Simulation to Perform** |
 |:---:|:---:|---|---|
 | 17 | [T1003.008](https://attack.mitre.org/techniques/T1003/008/) | OS Credential Dumping: `/etc/passwd` and `/etc/shadow` | Simulate an authorised attempt to access protected password information. |
 | 18 | [T1110.001](https://attack.mitre.org/techniques/T1110/001/) | Brute Force: Password Guessing | Perform controlled SSH password-guessing attempts against a test account. |
