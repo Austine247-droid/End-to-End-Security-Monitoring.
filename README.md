@@ -10,7 +10,9 @@
 5. 🧠 [Skills Demonstrated](#-skills-demonstrated)
 6. 🏗️ [Proposed Architecture](#️-proposed-architecture)
 7. 🧪 [Lab Setup](#-lab-setup)
-8. 🎯 [Attack Simulation](#-attack-simulation)
+8. 📋 [Planned Attack Scenarios](#-planned-attack-scenarios)
+9. 🧩 [Custom Wazuh Detection Rules](#-custom-wazuh-detection-rules)
+10. ⚔️ [Attack Simulation and Detection Testing](#️-attack-simulation-and-detection-testing)
    
 ---
 
@@ -599,7 +601,7 @@ sudo tail -f /var/log/syslog
 This allows you to observe Sysmon-related log entries as system activities occur.
 
 
-## 🎯 Attack Simulation
+## 📋 Planned Attack Scenarios
 
 ### MITRE ATT&CK Simulation & Detection Plan
 
